@@ -8,6 +8,7 @@ A Next.js application template with CI/CD pipelines configured for GitHub Action
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 - **Linting**: [ESLint](https://eslint.org/)
+- **Testing**: [Jest](https://jestjs.io/) with [React Testing Library](https://testing-library.com/react)
 
 ## Getting Started
 
@@ -43,12 +44,16 @@ A Next.js application template with CI/CD pipelines configured for GitHub Action
 
 ## Available Scripts
 
-| Command          | Description                              |
-| ---------------- | ---------------------------------------- |
-| `npm run dev`    | Start development server with Turbopack |
-| `npm run build`  | Build for production                     |
-| `npm run start`  | Start production server                  |
-| `npm run lint`   | Run ESLint                               |
+| Command               | Description                              |
+| --------------------- | ---------------------------------------- |
+| `npm run dev`         | Start development server with Turbopack |
+| `npm run build`       | Build for production                     |
+| `npm run start`       | Start production server                  |
+| `npm run lint`        | Run ESLint                               |
+| `npm test`            | Run tests                                |
+| `npm run test:watch`  | Run tests in watch mode                  |
+| `npm run test:coverage` | Run tests with coverage report         |
+
 
 ## CI/CD Pipelines
 
@@ -88,24 +93,30 @@ Automated dependency updates:
 ```
 ├── .github/
 │   ├── workflows/
-│   │   ├── ci.yml           # CI pipeline
+│   │   ├── ci.yml           # CI pipeline (lint, test, build)
 │   │   └── release.yml      # Release automation
 │   └── dependabot.yml       # Dependency updates
 ├── public/                   # Static files
 ├── src/
-│   └── app/                  # Next.js App Router
-│       ├── globals.css       # Global styles
-│       ├── layout.tsx        # Root layout
-│       └── page.tsx          # Home page
+│   ├── __tests__/            # Test files
+│   │   ├── page.test.tsx     # Component tests
+│   │   └── utils.test.ts     # Unit tests
+│   ├── app/                  # Next.js App Router
+│   │   ├── globals.css       # Global styles
+│   │   ├── layout.tsx        # Root layout
+│   │   └── page.tsx          # Home page
+│   └── lib/                  # Utility functions
+│       └── utils.ts          # Common utilities
 ├── .editorconfig             # Editor configuration
 ├── .env.example              # Environment template
 ├── .gitignore                # Git ignore rules
 ├── .nvmrc                    # Node.js version
 ├── eslint.config.mjs         # ESLint configuration
+├── jest.config.ts            # Jest configuration
+├── jest.setup.ts             # Jest setup with mocks
 ├── next.config.ts            # Next.js configuration
 ├── package.json              # Dependencies & scripts
 ├── postcss.config.mjs        # PostCSS configuration
-├── tailwind.config.ts        # Tailwind configuration  
 └── tsconfig.json             # TypeScript configuration
 ```
 
