@@ -59,13 +59,24 @@ A Next.js application template with CI/CD pipelines configured for GitHub Action
 
 This project includes the following GitHub Actions workflows:
 
-### CI (`ci.yml`)
+### Tests (`run-tests.yml`)
 
 Runs on pushes to `main`/`develop` and all pull requests:
 
 - **Lint**: Runs ESLint to check code quality
 - **Type Check**: Validates TypeScript types
+- **Test**: Runs Jest tests with coverage
 - **Build**: Builds the application and uploads artifacts
+
+### Lighthouse (`lighthouse-report.yaml`)
+
+Performance audits for pull requests and main branch:
+
+- Runs Lighthouse audits on mobile, desktop, and tablet viewports
+- Generates detailed performance reports
+- Posts results as PR comments
+- Uploads reports as workflow artifacts
+- Sends notifications via Discord webhook
 
 ### Release (`release.yml`)
 
@@ -93,31 +104,39 @@ Automated dependency updates:
 ```
 ├── .github/
 │   ├── workflows/
-│   │   ├── ci.yml           # CI pipeline (lint, test, build)
-│   │   └── release.yml      # Release automation
-│   └── dependabot.yml       # Dependency updates
-├── public/                   # Static files
+│   │   ├── lighthouse-report.yaml  # Lighthouse performance audits
+│   │   ├── release.yml             # Automated releases & versioning
+│   │   └── run-tests.yml           # CI pipeline (lint, type-check, test, build)
+│   └── dependabot.yml              # Dependency updates
+├── public/                          # Static files
+│   ├── file.svg
+│   ├── globe.svg
+│   ├── next.svg
+│   ├── vercel.svg
+│   └── window.svg
 ├── src/
-│   ├── __tests__/            # Test files
-│   │   ├── page.test.tsx     # Component tests
-│   │   └── utils.test.ts     # Unit tests
-│   ├── app/                  # Next.js App Router
-│   │   ├── globals.css       # Global styles
-│   │   ├── layout.tsx        # Root layout
-│   │   └── page.tsx          # Home page
-│   └── lib/                  # Utility functions
-│       └── utils.ts          # Common utilities
-├── .editorconfig             # Editor configuration
-├── .env.example              # Environment template
-├── .gitignore                # Git ignore rules
-├── .nvmrc                    # Node.js version
-├── eslint.config.mjs         # ESLint configuration
-├── jest.config.ts            # Jest configuration
-├── jest.setup.ts             # Jest setup with mocks
-├── next.config.ts            # Next.js configuration
-├── package.json              # Dependencies & scripts
-├── postcss.config.mjs        # PostCSS configuration
-└── tsconfig.json             # TypeScript configuration
+│   ├── __tests__/                   # Test files
+│   │   ├── page.test.tsx            # Component tests
+│   │   └── utils.test.ts            # Unit tests
+│   ├── app/                         # Next.js App Router
+│   │   ├── favicon.ico              # Site favicon
+│   │   ├── globals.css              # Global styles
+│   │   ├── layout.tsx               # Root layout
+│   │   └── page.tsx                 # Home page
+│   └── lib/                         # Utility functions
+│       └── utils.ts                 # Common utilities
+├── .editorconfig                    # Editor configuration
+├── .env.example                     # Environment template
+├── .gitattributes                   # Git attributes
+├── .gitignore                       # Git ignore rules
+├── .nvmrc                           # Node.js version
+├── eslint.config.mjs                # ESLint configuration
+├── jest.config.ts                   # Jest configuration
+├── jest.setup.ts                    # Jest setup with mocks
+├── next.config.ts                   # Next.js configuration
+├── package.json                     # Dependencies & scripts
+├── postcss.config.mjs               # PostCSS configuration
+└── tsconfig.json                    # TypeScript configuration
 ```
 
 ## Contributing
